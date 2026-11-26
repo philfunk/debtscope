@@ -17,9 +17,9 @@ tags:
 
 # DebtScope — Global Debt & Hidden Liabilities Lab
 
-An open, interactive scenario simulator for **reported public debt, hidden liabilities, contingent obligations and potential debt evolution**. Built with React, TypeScript, Vite and Recharts; deployable to GitHub Pages and Hugging Face Docker Spaces.
+An open, interactive scenario simulator for **reported public debt, hidden liabilities, contingent obligations and potential debt evolution**. Built with React, TypeScript, Vite and Recharts; deployable to GitHub Pages and Hugging Face Spaces.
 
-**Source repository:** [github.com/philfunk/debtscope](https://github.com/philfunk/debtscope) · **Live app:** [philfunk.github.io/debtscope](https://philfunk.github.io/debtscope/)
+**Source repository:** [github.com/philfunk/debtscope](https://github.com/philfunk/debtscope) · **Live app:** [philfunk.github.io/debtscope](https://philfunk.github.io/debtscope/) · **Hugging Face Space:** [philippefunk/debtscope](https://huggingface.co/spaces/philippefunk/debtscope)
 
 ## What it does
 
@@ -66,9 +66,9 @@ The Vite base is relative (`./`), so repository-name subpaths work without editi
 
 ## Deploy to Hugging Face Spaces
 
-1. Create a new Space and select **Docker** as the SDK.
-2. Upload or link this repository. The YAML front matter above sets `sdk: docker` and `app_port: 7860`.
-3. The multi-stage Dockerfile runs unit tests, builds the app, and serves `dist/` through Nginx on port `7860`.
+The public Space is [philippefunk/debtscope](https://huggingface.co/spaces/philippefunk/debtscope), using the **static** SDK. Upload the generated `dist/` contents, preserving `index.html` and the `assets/` directory structure.
+
+For a custom Docker Space instead, select **Docker** as the SDK and upload or link this repository. The YAML front matter above sets `sdk: docker` and `app_port: 7860`; the multi-stage Dockerfile runs unit tests, builds the app, and serves `dist/` through Nginx on port `7860`.
 
 No API keys, secrets, database or backend are required.
 
