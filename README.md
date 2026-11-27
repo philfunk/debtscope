@@ -70,7 +70,11 @@ The public Space is [philippefunk/debtscope](https://huggingface.co/spaces/phili
 
 For a custom Docker Space instead, select **Docker** as the SDK and upload or link this repository. The YAML front matter above sets `sdk: docker` and `app_port: 7860`; the multi-stage Dockerfile runs unit tests, builds the app, and serves `dist/` through Nginx on port `7860`.
 
-No API keys, secrets, database or backend are required.
+### Automated deployment
+
+The `deploy-huggingface.yml` workflow tests and builds the app on every push to `main`, then uploads `dist/` to the Space with `scripts/deploy_huggingface.py`. Set the repository secret `HF_TOKEN` to a Hugging Face token with write access to `philippefunk/debtscope`. Optionally override the target with the `HF_SPACE_ID` environment variable.
+
+The application itself requires no API keys, secrets, database or backend.
 
 ## Refresh the data snapshot
 
